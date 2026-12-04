@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodRescue – Share Food, Save Lives</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🌱</span>
+      <span class="nav-title">FoodRescue</span>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="nav-link active" data-page="home">🏠 Home</a></li>
+      <li><a href="#" class="nav-link" data-page="donate">🍱 Donate</a></li>
+      <li><a href="#" class="nav-link" data-page="find">🔍 Find Food</a></li>
+      <li><a href="#" class="nav-link" data-page="mydonations">📋 My Donations</a></li>
+      <li><a href="#" class="nav-link" data-page="impact">📊 Impact</a></li>
+      <li><a href="#" class="nav-link" data-page="safety">🛡️ Safety</a></li>
+      <li>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─────────────── HOME PAGE ─────────────── -->
+    <section id="page-home" class="page active">
+
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="hero-title">Share Food,<br><span class="accent">Save Lives</span></h1>
+          <p class="hero-sub">Every plate counts. Connect surplus food with people who need it most — reduce waste, fight hunger, build community.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="showPage('donate')">🍱 Donate Food</button>
+            <button class="btn btn-outline" onclick="showPage('find')">🔍 Find Food</button>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <div class="hero-emoji-stack">
+            <span>🥗</span><span>🍞</span><span>🍎</span>
+            <span>🥦</span><span>🍚</span><span>🍰</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">Total Donations</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-available">0</span>
+          <span class="stat-label">Available Now</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-rescued">0</span>
+          <span class="stat-label">Food Rescued</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-meals">0</span>
+          <span class="stat-label">Meals Saved</span>
+        </div>
+      </div>
+
+      <!-- Recent donations preview -->
+      <div class="section-header">
+        <h2 class="section-title">🕐 Recent Donations</h2>
+        <button class="btn btn-sm btn-outline" onclick="showPage('find')">View All →</button>
+      </div>
+      <div class="cards-grid" id="recentCards">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="empty-state hidden" id="homeEmpty">
+        <div class="empty-icon">🍽️</div>
+        <h3>No donations yet</h3>
+        <p>Be the first to donate food in your community!</p>
+        <button class="btn btn-primary" onclick="showPage('donate')">Donate Food</button>
+      </div>
+
+    </section>
+
+    <!-- ─────────────── DONATE PAGE ─────────────── -->
+    <section id="page-donate" class="page hidden">
+      <div class="page-header">
+        <h2 class="page-title">🍱 Donate Food</h2>
+        <p class="page-sub">Fill in the details below to list your surplus food donation.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="donateForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="foodName">Food Name <span class="required">*</span></label>
+              <input type="text" id="foodName" placeholder="e.g. Vegetable Biryani" maxlength="80" />
+              <span class="field-error" id="err-foodName"></span>
+            </div>
+            <div class="form-group">
+              <label for="foodCategory">Category <span class="required">*</span></label>
+              <select id="foodCategory">
+                <option value="">— Select Category —</option>
+                <option value="Cooked Food">🍛 Cooked Food</option>
+                <option value="Fruits">🍎 Fruits</option>
+                <option value="Vegetables">🥦 Vegetables</option>
+                <option value="Bakery">🍞 Bakery</option>
+                <option value="Packaged Food">📦 Packaged Food</option>
+                <option value="Dairy">🥛 Dairy</option>
+                <option value="Beverages">🧃 Beverages</option>
+                <option value="Snacks">🍿 Snacks</option>
+                <option value="Other">🍽️ Other</option>
+              </select>
+              <span class="field-error" id="err-foodCategory"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quantity">Quantity <span class="required">*</span></label>
+              <input type="text" id="quantity" placeholder="e.g. 5 kg, 20 portions" maxlength="50" />
+              <span class="field-error" id="err-quantity"></span>
+            </div>
+            <div class="form-group">
+              <label for="freshness">Freshness <span class="required">*</span></label>
+              <select id="freshness">
+                <option value="">— Select Freshness —</option>
+                <option value="Freshly Prepared">✅ Freshly Prepared</option>
+                <option value="Packaged">📦 Packaged</option>
+                <option value="Near Expiry">⚠️ Near Expiry</option>
+              </select>
+              <span class="field-error" id="err-freshness"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Pickup Location <span class="required">*</span></label>
+            <input type="text" id="location" placeholder="e.g. 12 MG Road, Bangalore" maxlength="120" />
+            <span class="field-error" id="err-location"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickupDate">Pickup Date <span class="required">*</span></label>
+              <input type="date" id="pickupDate" />
+              <span class="field-error" id="err-pickupDate"></span>
+            </div>
+            <div class="form-group">
+              <label for="pickupTime">Pickup Time <span class="required">*</span></label>
+              <input type="time" id="pickupTime" />
+              <span class="field-error" id="err-pickupTime"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Food Description</label>
+            <textarea id="description" rows="3" placeholder="Describe the food — ingredients, allergens, packaging, etc." maxlength="400"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donorName">Your Name (optional)</label>
+              <input type="text" id="donorName" placeholder="e.g. Priya Sharma" maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label for="contact">Contact Info (optional)</label>
+              <input type="text" id="contact" placeholder="e.g. 9876543210 or email" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">🍱 Donate Food</button>
+            <button type="button" class="btn btn-ghost" id="resetForm">✕ Clear Form</button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ─────────────── FIND FOOD PAGE ─────────────── -->
+    <section id="page-find" class="page hidden">
+      <div class="page-header">
+        <h2 class="page-title">🔍 Find Available Food</h2>
+        <p class="page-sub">Discover free food donations near you. Claim before it's gone!</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by name, location…" />
+        </div>
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-btn active" data-cat="All">All</button>
+          <button class="filter-btn" data-cat="Cooked Food">🍛 Cooked</button>
+          <button class="filter-btn" data-cat="Fruits">🍎 Fruits</button>
+          <button class="filter-btn" data-cat="Vegetables">🥦 Veggies</button>
+          <button class="filter-btn" data-cat="Bakery">🍞 Bakery</button>
+          <button class="filter-btn" data-cat="Packaged Food">📦 Packaged</button>
+          <button class="filter-btn" data-cat="Dairy">🥛 Dairy</button>
+          <button class="filter-btn" data-cat="Snacks">🍿 Snacks</button>
+          <button class="filter-btn" data-cat="Other">🍽️ Other</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="findCards">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="empty-state hidden" id="findEmpty">
+        <div class="empty-icon">🥡</div>
+        <h3>No food found</h3>
+        <p>Try a different search or category filter.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────── MY DONATIONS PAGE ─────────────── -->
+    <section id="page-mydonations" class="page hidden">
+      <div class="page-header-row">
+        <div>
+          <h2 class="page-title">📋 My Donations</h2>
+          <p class="page-sub">All food items you have donated.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-danger-outline btn-sm" id="clearAllBtn">🗑️ Clear All Data</button>
+        </div>
+      </div>
+
+      <div class="status-tabs" id="statusTabs">
+        <button class="tab-btn active" data-status="all">All</button>
+        <button class="tab-btn" data-status="Available">Available</button>
+        <button class="tab-btn" data-status="Claimed">Claimed</button>
+        <button class="tab-btn" data-status="Collected">Collected</button>
+      </div>
+
+      <div class="cards-grid" id="myDonationCards">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="empty-state hidden" id="myEmpty">
+        <div class="empty-icon">📭</div>
+        <h3>No donations here</h3>
+        <p>You haven't donated any food yet.</p>
+        <button class="btn btn-primary" onclick="showPage('donate')">Donate Food</button>
+      </div>
+    </section>
+
+    <!-- ─────────────── IMPACT PAGE ─────────────── -->
+    <section id="page-impact" class="page hidden">
+      <div class="page-header">
+        <h2 class="page-title">📊 Community Impact</h2>
+        <p class="page-sub">Together, we're making a real difference.</p>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-card green">
+          <div class="impact-icon">🍱</div>
+          <div class="impact-num" id="imp-total">0</div>
+          <div class="impact-label">Total Donations</div>
+        </div>
+        <div class="impact-card orange">
+          <div class="impact-icon">🚑</div>
+          <div class="impact-num" id="imp-rescued">0</div>
+          <div class="impact-label">Food Items Rescued</div>
+        </div>
+        <div class="impact-card teal">
+          <div class="impact-icon">✅</div>
+          <div class="impact-num" id="imp-collected">0</div>
+          <div class="impact-label">Completed Collections</div>
+        </div>
+        <div class="impact-card purple">
+          <div class="impact-icon">🍽️</div>
+          <div class="impact-num" id="imp-meals">0</div>
+          <div class="impact-label">Estimated Meals Saved</div>
+        </div>
+      </div>
+
+      <div class="impact-breakdown">
+        <h3 class="section-title">📈 Donations by Category</h3>
+        <div class="breakdown-bars" id="breakdownBars">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <div class="impact-breakdown">
+        <h3 class="section-title">🌍 Environmental Impact</h3>
+        <div class="env-facts" id="envFacts">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── SAFETY PAGE ─────────────── -->
+    <section id="page-safety" class="page hidden">
+      <div class="page-header">
+        <h2 class="page-title">🛡️ Food Safety Guidelines</h2>
+        <p class="page-sub">Follow these guidelines to keep donated food safe and edible for everyone.</p>
+      </div>
+
+      <div class="safety-grid">
+        <div class="safety-card">
+          <div class="safety-icon">✅</div>
+          <h3>Donate Safe Food Only</h3>
+          <p>Only donate food that is completely safe and edible. If there's any doubt about freshness or safety, please do not donate.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">🚫</div>
+          <h3>No Spoiled or Contaminated Food</h3>
+          <p>Never donate food that is spoiled, moldy, has an unusual smell, or shows signs of contamination. When in doubt, throw it out.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">🌡️</div>
+          <h3>Correct Storage Temperatures</h3>
+          <p>Keep hot food hot (above 60°C) and cold food cold (below 4°C). Do not leave perishable food in the temperature danger zone (4°C–60°C) for more than 2 hours.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">⚠️</div>
+          <h3>Mention Allergens</h3>
+          <p>Always mention common allergens in your food description: nuts, dairy, gluten, eggs, soy, shellfish, fish. Help recipients make safe choices.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">📅</div>
+          <h3>Include Preparation & Expiry Dates</h3>
+          <p>Clearly mention when the food was prepared and when it expires. This helps recipients judge safety and plan collection accordingly.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">⏰</div>
+          <h3>Collect Promptly</h3>
+          <p>Recipients should collect donated food within the stated pickup window. Perishable food left too long may become unsafe even if it was fresh when listed.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">📦</div>
+          <h3>Use Clean Packaging</h3>
+          <p>Pack food in clean, sealed containers or bags. Avoid cracked or damaged packaging. Label containers with food name and date.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">🤲</div>
+          <h3>Handle with Clean Hands</h3>
+          <p>Wash hands thoroughly before handling food for donation. Use gloves when possible, especially for cooked or ready-to-eat food.</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon">🧊</div>
+          <h3>Transport Safely</h3>
+          <p>Maintain appropriate temperatures during transport. Use insulated bags for hot or cold food. Never transport food in direct sunlight for extended periods.</p>
+        </div>
+      </div>
+
+      <div class="safety-note">
+        <span class="safety-note-icon">💚</span>
+        <div>
+          <strong>Remember:</strong> Food donations are an act of generosity and care. By following these guidelines, you ensure your donation is truly helpful — not harmful. Thank you for being responsible.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════ MODALS ═══════════════════════ -->
+
+  <!-- Rescue Confirmation Modal -->
+  <div class="modal-overlay hidden" id="rescueModal">
+    <div class="modal">
+      <div class="modal-icon">🚑</div>
+      <h3 class="modal-title">Rescue This Food?</h3>
+      <p class="modal-body" id="rescueModalBody">Are you sure you want to claim this donation?</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="confirmRescueBtn">✅ Yes, Rescue It!</button>
+        <button class="btn btn-ghost" onclick="closeModal('rescueModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3 class="modal-title">Delete Donation?</h3>
+      <p class="modal-body">This will permanently remove this donation entry.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn">🗑️ Yes, Delete</button>
+        <button class="btn btn-ghost" onclick="closeModal('deleteModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div class="modal-overlay hidden" id="clearAllModal">
+    <div class="modal">
+      <div class="modal-icon">⚠️</div>
+      <h3 class="modal-title">Clear All Data?</h3>
+      <p class="modal-body">This will permanently delete ALL donation data and reset the app to demo data. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmClearBtn">⚠️ Yes, Reset Everything</button>
+        <button class="btn btn-ghost" onclick="closeModal('clearAllModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mark Collected Confirmation Modal -->
+  <div class="modal-overlay hidden" id="collectModal">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h3 class="modal-title">Mark as Collected?</h3>
+      <p class="modal-body">Confirm that this food has been successfully collected.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="confirmCollectBtn">✅ Yes, Mark Collected</button>
+        <button class="btn btn-ghost" onclick="closeModal('collectModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ TOAST ═══════════════════════ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
